@@ -9,7 +9,7 @@ const std = @import("std");
 /// @param git_url the url to clone the library from
 /// @param tag the version of the library you want to clone
 /// @param cmake_params any specific parameters to pass to CMake about building the library
-fn fetchMakeAvailableCMake(b: *std.Build, exe: *std.Build.Step.Compile, name: []const u8, git_url: []const u8, tag: []const u8, cmake_params: []const []const u8) !void {
+pub fn fetchMakeAvailableCMake(b: *std.Build, exe: *std.Build.Step.Compile, name: []const u8, git_url: []const u8, tag: []const u8, cmake_params: []const []const u8) !void {
     const allocator = b.allocator;
 
     const dep_dir = try std.fs.path.join(allocator, &.{ "zig-cache", "deps", name }); //Where the library is cloned to
